@@ -1,0 +1,19 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  customer: one
+  category: one
+  description: MyString
+  amount_cents: 1
+  due_date: 2026-12-22
+  paid_at: 2026-12-22 10:52:43
+  status: 1
+
+two:
+  customer: two
+  category: two
+  description: MyString
+  amount_cents: 1
+  due_date: 2026-12-22
+  paid_at: 2026-12-22 10:52:43
+  status: 1

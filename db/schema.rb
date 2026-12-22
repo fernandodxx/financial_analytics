@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_21_204322) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_22_135243) do
   create_table "categories", force: :cascade do |t|
     t.string "name"
     t.integer "kind"
@@ -25,4 +25,21 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_21_204322) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
   end
+
+  create_table "transactions", force: :cascade do |t|
+    t.integer "customer_id"
+    t.integer "category_id", null: false
+    t.string "description"
+    t.integer "amount_cents"
+    t.date "due_date"
+    t.datetime "paid_at"
+    t.integer "status"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["category_id"], name: "index_transactions_on_category_id"
+    t.index ["customer_id"], name: "index_transactions_on_customer_id"
+  end
+
+  add_foreign_key "transactions", "categories"
+  add_foreign_key "transactions", "customers"
 end
